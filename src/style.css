@@ -1,0 +1,151 @@
+:root {
+  color: #111111;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+}
+
+.holding-page {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 7vh, 5rem) clamp(1.25rem, 5vw, 4rem);
+  background: #ffffff;
+}
+
+.brand {
+  display: flex;
+  width: min(100%, 68rem);
+  align-items: center;
+  flex-direction: column;
+  transform: translateY(-2vh);
+  text-align: center;
+}
+
+.monogram {
+  position: relative;
+  width: 5.25rem;
+  height: 6.5rem;
+  margin-bottom: clamp(2.75rem, 7vh, 5.75rem);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.monogram span {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.monogram span:last-child {
+  inset: 1.75rem 0 auto auto;
+  color: #f25545;
+  font-size: 4.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.2rem, 9vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+p {
+  margin: clamp(2.25rem, 5vh, 3.75rem) 0 0;
+  font-size: clamp(1.25rem, 2.6vw, 2.45rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.accent {
+  position: relative;
+  width: min(18rem, 58vw);
+  height: 1px;
+  margin-top: 2rem;
+  background: #f25545;
+}
+
+.accent span,
+.baseline span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border: 1px solid #f25545;
+  background: #ffffff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.baseline {
+  position: absolute;
+  right: clamp(1.25rem, 3.5vw, 3.5rem);
+  bottom: clamp(2rem, 5vh, 4.5rem);
+  left: clamp(1.25rem, 3.5vw, 3.5rem);
+  height: 1px;
+  background: #c8c8c8;
+}
+
+html[data-ready='true'] .brand {
+  animation: settle 700ms ease-out both;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-2vh + 0.75rem));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-2vh);
+  }
+}
+
+@media (max-width: 520px) {
+  .brand {
+    transform: translateY(-4vh);
+  }
+
+  .monogram {
+    width: 4rem;
+    height: 5rem;
+    margin-bottom: 3rem;
+    font-size: 3.75rem;
+  }
+
+  .monogram span:last-child {
+    inset: 1.35rem 0 auto auto;
+    font-size: 3.15rem;
+  }
+
+  .baseline {
+    bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ready='true'] .brand {
+    animation: none;
+  }
+}
